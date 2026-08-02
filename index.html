@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arif Ahmad Khan | Software Engineer</title>
+  <meta name="description" content="Portfolio of Arif Ahmad Khan, Software Engineer and Web Developer." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #080b12;
+      --surface: #101623;
+      --surface-2: #151d2d;
+      --text: #f5f7fb;
+      --muted: #9da8bc;
+      --line: rgba(255, 255, 255, 0.1);
+      --primary: #7c6cff;
+      --cyan: #37d9ff;
+      --gradient: linear-gradient(135deg, #8976ff, #37d9ff);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Outfit", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124, 108, 255, 0.16), transparent 28%),
+        radial-gradient(circle at 85% 45%, rgba(55, 217, 255, 0.10), transparent 25%);
+      z-index: -1;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    nav {
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: calc(100vh - 80px);
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      align-items: center;
+      gap: 50px;
+      padding: 60px 0 90px;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #b8c7df;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.035);
+      border-radius: 100px;
+      padding: 8px 13px;
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      margin-bottom: 24px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #41e28c;
+      box-shadow: 0 0 12px #41e28c;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 0.98;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 20px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 8px 30px rgba(108, 112, 255, 0.26);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .code-card {
+      background: rgba(16, 22, 35, 0.76);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.38);
+    }
+
+    .profile-card {
+      position: relative;
+      width: min(100%, 360px);
+      justify-self: end;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid rgba(143, 130, 255, 0.48);
+      background: var(--surface);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.48), 0 0 45px rgba(55, 217, 255, 0.10);
+    }
+
+    .profile-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 38%, rgba(8, 11, 18, 0.18) 56%, rgba(8, 11, 18, 0.93) 100%);
+      pointer-events: none;
+    }
+
+    .profile-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 27%;
+      filter: grayscale(100%) contrast(1.08) brightness(0.93);
+      transform: scale(1.06);
+    }
+
+    .profile-caption {
+      position: absolute;
+      left: 25px;
+      right: 25px;
+      bottom: 23px;
+      z-index: 1;
+    }
+
+    .profile-caption span {
+      display: block;
+      color: var(--cyan);
+      font-family: "DM Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .profile-caption strong {
+      font-size: 1.25rem;
+      letter-spacing: -0.3px;
+    }
+    .card-top {
+      display: flex;
+      gap: 7px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .circle {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff5f57;
+    }
+
+    .circle:nth-child(2) { background: #febc2e; }
+    .circle:nth-child(3) { background: #28c840; }
+
+    pre {
+      padding: 25px;
+      color: #ccd6ea;
+      font-family: "DM Mono", monospace;
+      font-size: 0.82rem;
+      line-height: 1.9;
+      white-space: pre-wrap;
+    }
+
+    .pink { color: #e879f9; }
+    .blue { color: #65d9ff; }
+    .green { color: #69e4a3; }
+    .orange { color: #ffb86c; }
+
+    section {
+      padding: 105px 0;
+    }
+
+    .section-label {
+      color: var(--cyan);
+      font-family: "DM Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .info-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .info-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 21px;
+    }
+
+    .info-item small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-size: 0.8rem;
+    }
+
+    .info-item strong {
+      font-size: 1rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      margin-top: 40px;
+    }
+
+    .skill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: center;
+      padding: 25px 12px;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+
+    .skill:hover {
+      transform: translateY(-6px);
+      border-color: rgba(55, 217, 255, 0.5);
+      background: var(--surface-2);
+    }
+
+    .skill-icon {
+      display: block;
+      font-family: "DM Mono", monospace;
+      color: var(--cyan);
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 40px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(124, 108, 255, 0.7);
+    }
+
+    .project-image {
+      min-height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(135deg, rgba(124, 108, 255, 0.72), rgba(55, 217, 255, 0.34)),
+        #192139;
+      font-size: 4rem;
+    }
+
+    .project-content {
+      padding: 27px;
+    }
+
+    .project-content h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 23px;
+    }
+
+    .tag {
+      color: #b9c9df;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-family: "DM Mono", monospace;
+      font-size: 0.7rem;
+    }
+
+    .project-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-box {
+      text-align: center;
+      padding: 70px 25px;
+      background: linear-gradient(135deg, rgba(124, 108, 255, 0.16), rgba(55, 217, 255, 0.08));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto 25px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      padding: 28px 0;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 45px;
+      }
+
+      .code-card {
+        max-width: 520px;
+      }
+
+      .profile-card {
+        justify-self: start;
+        width: min(100%, 420px);
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">Arif<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="availability">
+            <span class="dot"></span>
+            AVAILABLE FOR OPPORTUNITIES
+          </div>
+
+          <h1>Hi, I'm <span class="gradient-text">Arif Ahmad Khan.</span></h1>
+
+          <p>
+            A Software Engineer and Web Developer passionate about building
+            useful, modern, and creative digital experiences.
+          </p>
+
+          <div class="buttons">
+            <a href="#projects" class="btn btn-primary">View My Work &rarr;</a>
+            <a href="mailto:unknowperson46844@gmail.com" class="btn btn-secondary">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <img src="arif-ahmad-khan.jpg" alt="Portrait of Arif Ahmad Khan" />
+          <div class="profile-caption">
+            <span>Portfolio / 2026</span>
+            <strong>Software Engineer<br />&amp; Web Developer</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="about-grid">
+          <div>
+            <p class="section-label">01 / About Me</p>
+            <h2>Building my path through code.</h2>
+            <p class="section-description">
+              I'm Arif Ahmad Khan, a student, software engineer, and web developer.
+              I enjoy learning new technologies and turning ideas into working digital
+              projects. I work from home and keep improving my skills by building.
+            </p>
+          </div>
+
+          <div class="info-box">
+            <div class="info-item">
+              <small>Role</small>
+              <strong>Web Developer</strong>
+            </div>
+            <div class="info-item">
+              <small>Focus</small>
+              <strong>Software Engineering</strong>
+            </div>
+            <div class="info-item">
+              <small>Current Status</small>
+              <strong>Student</strong>
+            </div>
+            <div class="info-item">
+              <small>Work Style</small>
+              <strong>Remote / WFH</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <p class="section-label">02 / Skills</p>
+        <h2>My technical toolkit.</h2>
+        <p class="section-description">
+          Technologies I use and continue to learn while creating projects.
+        </p>
+
+        <div class="skills-grid">
+          <div class="skill"><span class="skill-icon">&lt;/&gt;</span>HTML</div>
+          <div class="skill"><span class="skill-icon">C++</span>C++</div>
+          <div class="skill"><span class="skill-icon">JAVA</span>Java</div>
+          <div class="skill"><span class="skill-icon">PY</span>Python</div>
+          <div class="skill"><span class="skill-icon">WEB</span>Web Development</div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <p class="section-label">03 / Projects</p>
+        <h2>Selected work.</h2>
+        <p class="section-description">
+          A project that represents my interest in building creative applications.
+        </p>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-image">&#10024;</div>
+            <div class="project-content">
+              <h3>Arif Studio</h3>
+              <p>
+                A creative photo filter application designed to transform and enhance images.
+              </p>
+
+              <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">C++</span>
+                <span class="tag">Python</span>
+              </div>
+
+              <a
+                class="project-link"
+                href="https://expo.dev/accounts/saif19196/projects/BlackByArif/builds/3aed7c10-7be1-4c5c-b6a8-48d0aa751e2e"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Project &nearr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="contact-box">
+          <p class="section-label">04 / Contact</p>
+          <h2>Let's build something great.</h2>
+          <p>
+            Have a project, an opportunity, or just want to connect?
+            Feel free to send me an email.
+          </p>
+          <a href="mailto:unknowperson46844@gmail.com" class="btn btn-primary">
+            Send an Email
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Arif Ahmad Khan. Built with passion and code.
+    </footer>
+  </div>
+</body>
+</html>
